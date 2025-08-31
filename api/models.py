@@ -1,6 +1,28 @@
 from django.db import models
 from django.contrib.postgres.fields import ArrayField
 
+
+from django.db import models
+
+class Company(models.Model):
+    name = models.CharField(max_length=255)
+    description = models.TextField()
+    city = models.CharField(max_length=255)
+    address = models.CharField(max_length=255)
+
+    def __str__(self):
+        return self.name
+
+# УБЕДИТЕСЬ, ЧТО ЭТОТ КЛАСС ПРИСУТСТВУЕТ В ФАЙЛЕ
+class Vacancy(models.Model):
+    name = models.CharField(max_length=255)
+    description = models.TextField()
+    salary = models.DecimalField(max_digits=10, decimal_places=2)
+    company = models.ForeignKey(Company, on_delete=models.CASCADE, related_name='vacancies')
+
+    def __str__(self):
+        return self.name
+
 class Category(models.Model):
     name = models.CharField(max_length=100, unique=True, verbose_name="Название")
     icon = models.CharField(max_length=20, blank=True, null=True, verbose_name="Иконка")

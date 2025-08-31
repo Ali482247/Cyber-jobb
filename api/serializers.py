@@ -1,6 +1,20 @@
 from rest_framework import serializers
 from .models import Category, Job, Resume
 
+from rest_framework import serializers
+from .models import Vacancy, Company
+
+# УБЕДИТЕСЬ, ЧТО ЭТОТ КЛАСС ПРИСУТСТВУЕТ В ФАЙЛЕ
+class VacancySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Vacancy
+        fields = '__all__'
+
+class CompanySerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Company
+        fields = '__all__'
+
 class CategorySerializer(serializers.ModelSerializer):
     class Meta:
         model = Category
